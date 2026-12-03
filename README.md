@@ -5,6 +5,7 @@
 | 插件 | 用途 | 版本 |
 | --- | --- | --- |
 | [版本发布简报](plugins/release-notes/README.md) | 用两个 GitHub 版本之间的提交、PR 和 Issue 起草带来源链接的发布说明。 | [v0.1.0](https://github.com/lovephilo/plugins/releases/tag/release-notes-v0.1.0) |
+| [Cymbal 代码符号导航](plugins/cymbal/README.md) | 基于本地 `cymbal` CLI 提供跨语言 AST 符号导航、调用链追踪与变更影响面分析。 | 0.1.0 |
 
 ## 安装
 

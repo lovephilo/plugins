@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "cymbal",
+  "version": "0.1.0",
+  "name": {
+    "en": "Cymbal Code Navigation",
+    "zh": "Cymbal 代码符号导航"
+  },
+  "description": {
+    "en": "Fast AST-based symbol navigation, call tracing, and diff-scoped impact analysis powered by the local cymbal CLI.",
+    "zh": "基于本地 cymbal CLI 的轻量 AST 符号导航、调用链追踪与变更影响面分析。"
+  },
+  "repository": "https://github.com/lovephilo/plugins/tree/main/plugins/cymbal",
+  "engines": {
+    "philo-plugin": "^1.1"
+  },
+  "tags": [
+    "code-navigation",
+    "ast",
+    "symbols",
+    "impact"
+  ],
+  "main": "./src/index.ts",
+  "permissions": {
+    "exec": [
+      "cymbal",
+      "git"
+    ],
+    "env": [
+      "CYMBAL_DB",
+      "CYMBAL_CACHE_DIR",
+      "XDG_CACHE_HOME"
+    ],
+    "hooks": [
+      "prompts",
+      "tools"
+    ]
+  },
+  "settings": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "autoIndex": {
+        "type": "boolean",
+        "title": "Auto-index unindexed repositories",
+        "description": "Automatically build the cymbal index (applying .gitignore and exclude globs) on the first query in an unindexed repository.",
+        "default": true
+      },
+      "respectGitignore": {
+        "type": "boolean",
+        "title": "Respect .gitignore during indexing",
+        "description": "Derive cymbal --exclude globs from git-ignored paths so archived or ignored directories are not indexed.",
+        "default": true
+      },
+      "exclude": {
+        "type": "array",
+        "title": "Additional exclude globs",
+        "description": "Extra repo-relative glob patterns passed as --exclude when indexing (for example: docs/**, generated/**).",
+        "items": {
+          "type": "string"
+        },
+        "default": []
+      },
+      "includeTestsByDefault": {
+        "type": "boolean",
+        "title": "Include tests in impact analysis by default",
+        "description": "When false, cymbal_impact and cymbal_changed pass --no-tests unless includeTests is explicitly set to true.",
+        "default": false
+      },
+      "resolveScope": {
+        "type": "string",
+        "title": "Default cross-language resolution scope",
+        "description": "Default --resolve-scope for investigate, impact, trace, and changed (family, same, or all).",
+        "enum": [
+          "family",
+          "same",
+          "all"
+        ],
+        "default": "family"
+      },
+      "nudge": {
+        "type": "boolean",
+        "title": "Suggest cymbal tools on symbol-shaped rg/bash queries",
+        "description": "Append a lightweight rate-limited hint when rg or bash runs a symbol-shaped code lookup.",
+        "default": true
+      }
+    }
+  }
+}
